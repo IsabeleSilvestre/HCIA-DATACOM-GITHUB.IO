@@ -1,0 +1,32 @@
+Ferramentas usadas para montar hcia-datacom-v2-estudos.html
+
+Validar (na pasta hcia-datacom, com Node):
+  node ferramentas/validar.js hcia-datacom-v2-estudos.html
+  node ferramentas/teste-ui.js hcia-datacom-v2-estudos.html      (precisa de: npm install jsdom@24.1.3 dentro de ferramentas)
+  node ferramentas/teste-guias.js hcia-datacom-v2-estudos.html
+
+Inserir conteúdo novo: escreva um fragmento com seções //@pt:secao e //@en:secao
+  node ferramentas/inserir.js hcia-datacom-v2-estudos.html fragmento.js
+  (insere antes dos marcadores "@fim:secao"; os fragmentos em frag/ JÁ estão no HTML, não reinsira)
+
+Guias eNSP: fontes bilíngues em ensp/e*.js -> node ferramentas/gerar-ensp.js saida.js ensp/eN.js
+logica.js = cópia do script de lógica (referência; o HTML é a versão atual).
+
+Abas Simulado e Mock: questões em provas/sim*.js e provas/mock*.js (transcritas das capturas em
+material/simulado e material/mock; gab:true = gabarito visível na captura, false = conferido no material).
+  node ferramentas/gerar-provas.js hcia-datacom-v2-estudos.html frag/novas.js [--ids sim-175,sim-176]
+  -> escreve o fragmento (seções simulado e mock) e regrava DADOS.figuras (recortes via Python/PIL).
+  Depois: node ferramentas/inserir.js hcia-datacom-v2-estudos.html frag/novas.js
+  (frag/provas.js já está no HTML; sem --ids o fragmento traz TODAS as questões)
+
+ÍCONES E ANIMAÇÕES DOS RESUMOS
+- Blocos novos nos resumos: tipo "icones" (legenda de dispositivos, cap01/dispositivos) e tipo
+  "animacao" (id da cena + título + uma legenda por passo, em PT e EN).
+- animacoes/motor.js  -> ícones SVG (ICONES) e o motor que desenha/anima as cenas (seção 5a da lógica).
+- animacoes/cenas.js  -> as 14 cenas (nós, ligações, passos com pacotes, marcas, painéis).
+- animacoes/blocos.js -> as legendas bilíngues e onde cada bloco entra (cap, tópico, depois do bloco N).
+- Depois de mudar motor.js ou cenas.js:  node atualizar-animacoes.js ../hcia-datacom-v2-estudos.html
+- Para inserir blocos novos de blocos.js: node inserir-blocos.js ../hcia-datacom-v2-estudos.html animacoes/blocos.js
+  (blocos que já existem são pulados). Para mudar uma legenda já inserida, edite o HTML direto nos dois idiomas.
+- validar.js confere: cena existe, nº de legendas = nº de passos, ícones e nós existem, paridade PT/EN.
+- teste-ui.js percorre todos os passos de todas as animações em PT e EN.

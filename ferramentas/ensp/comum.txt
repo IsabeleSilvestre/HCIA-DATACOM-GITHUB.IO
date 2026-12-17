@@ -1,0 +1,8 @@
+// eNSP Pro — introdução + labs 1 a 5 (fonte: HCIA-Datacom V2.0 Lab Guide, eNSP Pro)
+const T = (pt, en) => ({ tipo: 'texto', html: L(pt, en) });
+const A = (pt, en) => ({ tipo: 'alerta', html: L(pt, en) });
+const C = (tpt, ten, codigo) => ({ tipo: 'codigo', titulo: L(tpt, ten), codigo });
+const LI = (tpt, ten, itens, ordenada) => ({ tipo: 'lista', ...(tpt ? { titulo: L(tpt, ten) } : {}), itens, ...(ordenada ? { ordenada: true } : {}) });
+const P = (id, pt, en, blocos) => ({ id, titulo: L(pt, en), blocos });
+const NIVEL = { b: L('Básico', 'Basic'), i: L('Intermediário', 'Intermediate'), a: L('Avançado', 'Advanced') };
+const CONFIRMAR = L('a confirmar na sua versão', 'to be confirmed in your version');
